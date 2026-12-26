@@ -1,4 +1,3 @@
-
 import fitz
 from fastapi import UploadFile, HTTPException
 

@@ -1,4 +1,3 @@
-
 from pydantic import BaseModel, Field
 from typing import Literal, Optional
 from decimal import Decimal
@@ -9,7 +8,14 @@ class DisputeAnalysis(BaseModel):
     customer_name: Optional[str] = None
 
     # Dispute classification
-    issue_type: str
+    issue_type: Literal[
+        "Billing_Discrepancy",
+        "Payment_Transaction_Issue",
+        "Service_Delivery_Failure",
+        "Refund_Reversal_Dispute",
+        "Contract_Agreement_Dispute",
+        "Unclassified"
+    ]
     issue_description: str
 
     # Financial information

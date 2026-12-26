@@ -1,0 +1,106 @@
+case_id,customer_message,expected_issue_type
+1,"I was charged 15000 instead of the agreed 10000 monthly fee.",Billing_Discrepancy
+2,"Why was I billed twice for the same service this month?",Billing_Discrepancy
+3,"My invoice shows 85000 but our agreement says 65000.",Billing_Discrepancy
+4,"You people added a 5000 charge that I never agreed to.",Billing_Discrepancy
+5,"I paid for the basic package but was billed for the premium package.",Billing_Discrepancy
+6,"Abeg explain this bill. I was expecting 12000 but you charged me 18000.",Billing_Discrepancy
+7,"The amount on my invoice keeps increasing every month without explanation.",Billing_Discrepancy
+8,"I don't understand why I'm being charged for a service I never subscribed to.",Billing_Discrepancy
+9,"Your staff quoted 25000 but my final bill came to 32000.",Billing_Discrepancy
+10,"I have been overcharged on my last three invoices.",Billing_Discrepancy
+11,"My bill says 45000, but the correct amount should be 40000.",Billing_Discrepancy
+12,"You charged me for two units when I only purchased one.",Billing_Discrepancy
+13,"The discount we agreed on was not applied to my invoice.",Billing_Discrepancy
+14,"I was told delivery was free, but there's a delivery fee on my bill.",Billing_Discrepancy
+15,"This is frustrating. Every time I check my statement, there's another unexpected charge.",Billing_Discrepancy
+16,"I paid 10k last month and now the same service is suddenly 16k with no notice.",Billing_Discrepancy
+17,"My receipt shows 7500 but the invoice says 9500.",Billing_Discrepancy
+18,"The company charged me 30000 instead of 3000. Please correct this immediately.",Billing_Discrepancy
+19,"I was billed for a full month even though I only used the service for two weeks.",Billing_Discrepancy
+20,"You deducted an extra amount from my outstanding bill. I want to know why.",Billing_Discrepancy
+
+21,"My account was debited but the payment still shows as pending.",Payment_Transaction_Issue
+22,"I tried paying three times and each transaction failed, but my bank balance reduced.",Payment_Transaction_Issue
+23,"I transferred 25000 yesterday, but your system still says payment not received.",Payment_Transaction_Issue
+24,"The payment confirmation page showed an error even though my bank sent a debit alert.",Payment_Transaction_Issue
+25,"I paid through your website, but the transaction is missing from my payment history.",Payment_Transaction_Issue
+26,"Abeg, money don leave my account but una say payment never enter.",Payment_Transaction_Issue
+27,"My card was charged, but the payment gateway returned a failed transaction message.",Payment_Transaction_Issue
+28,"I received a debit alert, but no confirmation email or receipt was generated.",Payment_Transaction_Issue
+29,"The transfer was successful on my bank app, but your platform keeps asking me to pay again.",Payment_Transaction_Issue
+30,"I was charged twice during checkout, and neither transaction has been properly confirmed.",Payment_Transaction_Issue
+31,"My payment has been processing for two days without an update.",Payment_Transaction_Issue
+32,"I entered the wrong payment reference and now the transaction cannot be identified.",Payment_Transaction_Issue
+33,"The POS terminal declined my payment, but my account was still debited.",Payment_Transaction_Issue
+34,"I made a bank transfer this morning and have the debit alert, but your records show no payment.",Payment_Transaction_Issue
+35,"Your payment page froze after I clicked pay. I don't know whether the transaction went through.",Payment_Transaction_Issue
+36,"I paid 50000, but your system recorded the transaction as 5000.",Payment_Transaction_Issue
+37,"My bank says the transfer was successful, but your payment system says it is invalid.",Payment_Transaction_Issue
+38,"I keep getting transaction timeout errors whenever I try to complete payment.",Payment_Transaction_Issue
+39,"The money was deducted immediately, but the transaction status has remained unsuccessful since yesterday.",Payment_Transaction_Issue
+40,"I have been trying to pay since Monday. Every attempt fails, and I cannot complete the transaction.",Payment_Transaction_Issue
+
+
+41,"I paid for my order two weeks ago and it still hasn't been delivered.",Service_Delivery_Failure
+42,"The technician was supposed to come on Monday but nobody showed up.",Service_Delivery_Failure
+43,"I ordered five items but only received three.",Service_Delivery_Failure
+44,"My package arrived damaged, and some of the contents were missing.",Service_Delivery_Failure
+45,"I booked an installation service, but the work was never completed.",Service_Delivery_Failure
+46,"Abeg, I don pay since last week. Where is my delivery?",Service_Delivery_Failure
+47,"The cleaning service I paid for was rushed and several agreed tasks were left unfinished.",Service_Delivery_Failure
+48,"My internet installation appointment has been postponed four times without a clear explanation.",Service_Delivery_Failure
+49,"I received a completely different product from what I ordered.",Service_Delivery_Failure
+50,"The delivery person marked my order as delivered, but nothing came to my address.",Service_Delivery_Failure
+51,"I paid for express delivery, but my package arrived five days late.",Service_Delivery_Failure
+52,"Your repair technician came but failed to fix the problem.",Service_Delivery_Failure
+53,"The furniture arrived with scratches and missing parts.",Service_Delivery_Failure
+54,"I subscribed to the service, but the features I paid for are not working.",Service_Delivery_Failure
+55,"The food I ordered arrived cold and much later than the promised delivery time.",Service_Delivery_Failure
+56,"I requested a home service, but the provider cancelled without completing the job.",Service_Delivery_Failure
+57,"My order has been stuck at the dispatch centre for over a week.",Service_Delivery_Failure
+58,"You promised to deliver the complete package, but important items were left out.",Service_Delivery_Failure
+59,"I paid for a professional repair, but the same fault returned the next day.",Service_Delivery_Failure
+60,"This is unacceptable. I have waited three weeks for a service that was supposed to take two days.",Service_Delivery_Failure
+
+61,"My refund was approved two weeks ago, but the money has not entered my account.",Refund_Reversal_Dispute
+62,"I was promised a full refund, but only half of the amount was returned.",Refund_Reversal_Dispute
+63,"The company confirmed my cancellation, but I am still waiting for my refund.",Refund_Reversal_Dispute
+64,"I returned the product within the return period, but nobody has processed my refund.",Refund_Reversal_Dispute
+65,"My failed transaction was supposed to be reversed, but I have not received the money.",Refund_Reversal_Dispute
+66,"Abeg, una don approve my refund since last month. Where is my money?",Refund_Reversal_Dispute
+67,"I received a refund, but the amount is lower than what I originally paid.",Refund_Reversal_Dispute
+68,"Your support team said the refund would take five working days. It has been three weeks.",Refund_Reversal_Dispute
+69,"I was charged for an order that was cancelled, and the refund is still pending.",Refund_Reversal_Dispute
+70,"The refund status says completed, but my bank statement shows no credit.",Refund_Reversal_Dispute
+71,"I requested a refund for a defective item, but the request has been ignored.",Refund_Reversal_Dispute
+72,"My account was debited twice, and I only received a reversal for one transaction.",Refund_Reversal_Dispute
+73,"The merchant agreed to refund me but keeps delaying the process.",Refund_Reversal_Dispute
+74,"I cancelled my subscription, but the payment taken afterwards has not been refunded.",Refund_Reversal_Dispute
+75,"I returned an item worth 45000 but received only 40000 as a refund.",Refund_Reversal_Dispute
+76,"The bank reversed my payment initially, but the reversal was later removed from my account.",Refund_Reversal_Dispute
+77,"I have contacted customer service several times about my outstanding refund with no resolution.",Refund_Reversal_Dispute
+78,"My refund request was marked as rejected even though the company previously approved it.",Refund_Reversal_Dispute
+79,"I paid for an order that the seller cancelled, but I still haven't received my money back.",Refund_Reversal_Dispute
+80,"I was told my refund had been processed, but the money was sent to the wrong account.",Refund_Reversal_Dispute
+
+81,"We signed an agreement for a 12-month service, but the company terminated it after three months without justification.",Contract_Agreement_Dispute
+82,"The company changed the agreed monthly price without informing me or obtaining my approval.",Contract_Agreement_Dispute
+83,"I was promised a maintenance service every month, but the company has refused to honour that agreement.",Contract_Agreement_Dispute
+84,"The terms in the contract I received are different from the terms we originally agreed on.",Contract_Agreement_Dispute
+85,"I paid the agreed deposit, but the provider is now demanding additional conditions that were never discussed.",Contract_Agreement_Dispute
+86,"You people agreed to deliver the project by November, but now you're saying the deadline was never guaranteed.",Contract_Agreement_Dispute
+87,"The service provider has refused to honour the warranty stated in our agreement.",Contract_Agreement_Dispute
+88,"I was told the contract included free installation, but the company is now demanding an installation fee.",Contract_Agreement_Dispute
+89,"The landlord and I agreed that repairs would be handled by management, but they are now asking me to pay.",Contract_Agreement_Dispute
+90,"Our signed agreement states that either party must give 30 days' notice, but my service was terminated without notice.",Contract_Agreement_Dispute
+91,"The company promised to maintain the original price for one year, but increased it after two months.",Contract_Agreement_Dispute
+92,"Abeg, this is not what we agreed. You people are changing the terms after I have already paid.",Contract_Agreement_Dispute
+93,"The vendor agreed to supply 100 units under our contract but is now insisting on supplying only 70.",Contract_Agreement_Dispute
+94,"I signed up based on the cancellation terms provided, but the company is now refusing to follow them.",Contract_Agreement_Dispute
+95,"The service agreement states that support is available every day, but the provider says weekends are excluded.",Contract_Agreement_Dispute
+96,"We agreed that payment would be made in two instalments, but the company is demanding the full amount upfront.",Contract_Agreement_Dispute
+97,"The contractor has ignored the responsibilities assigned to them in our signed agreement.",Contract_Agreement_Dispute
+98,"The company promised a six-month warranty in writing but is now claiming the warranty has expired after two months.",Contract_Agreement_Dispute
+99,"I agreed to a fixed project fee, but the contractor is requesting extra payment for tasks already included in the agreement.",Contract_Agreement_Dispute
+100,"The terms of my service were changed without my consent, despite the original agreement clearly stating otherwise.",Contract_Agreement_Dispute

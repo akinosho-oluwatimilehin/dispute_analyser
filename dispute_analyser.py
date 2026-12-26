@@ -1,4 +1,3 @@
-
 from google import genai
 from google.genai import types
 from dotenv import load_dotenv
@@ -32,7 +31,7 @@ async def parse_result(customer_message, document_text=None):
 
     AMOUNT INTERPRETATION AND NORMALIZATION:
 
-    Customers may express amounts informally.
+    Customers may express amounts informally._
 
     - K or k means thousand (5k = 5000).
     - M or m means million (2.5m = 2500000).
@@ -50,6 +49,47 @@ async def parse_result(customer_message, document_text=None):
        missing_information.
 
     DISPUTE ANALYSIS:
+
+   DISPUTE CLASSIFICATION:
+
+Choose exactly one primary issue_type from these categories:
+
+1. Billing_Discrepancy:
+   Incorrect charges, overcharging, undercharging,
+   duplicate bills, unexpected fees, or pricing errors.
+
+2. Payment_Transaction_Issue:
+   Failed payments, unconfirmed payments, money deducted
+   without transaction confirmation, or incorrect
+   transaction records.
+
+3. Service_Delivery_Failure:
+   Undelivered services or products, delayed delivery,
+   incomplete services, damaged goods, or poor service quality.
+
+4. Refund_Reversal_Dispute:
+   Missing refunds, partial refunds, incorrect refund amounts,
+   or failed transaction reversals.
+
+5. Contract_Agreement_Dispute:
+   Breached agreements, changed terms, unfulfilled
+   contractual obligations, or disagreements over
+   previously agreed conditions.
+
+6. Unclassified:
+   Use only when the complaint does not contain enough
+   information to identify a primary dispute category.
+
+CLASSIFICATION RULES:
+
+- Return the exact category names listed above.
+- Assign only one primary category per complaint.
+- If multiple issues exist, classify according to the
+  main issue the customer wants resolved.
+- Classify based on the actual problem, not isolated keywords.
+- Do not force vague complaints into a specific category.
+
+DISPUTE ANALYSIS:
 
     1. Extract the customer's name if provided.
     2. Identify the dispute type.
