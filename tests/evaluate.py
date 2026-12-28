@@ -1,12 +1,19 @@
 import asyncio
 import csv
+import sys
 from collections import defaultdict
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from dispute_analyser import parse_result
 
 
 MAX_ATTEMPTS = 3
-RESULTS_FILE = "results.csv"
+RESULTS_FILE = PROJECT_ROOT / "results.csv"
 REQUEST_DELAY = 5
 
 
@@ -170,7 +177,7 @@ async def main():
 
     # 1. Load the test dataset.
     with open(
-        "tests/test_cases.csv",
+        PROJECT_ROOT / "tests" / "test_cases.csv",
         "r",
         encoding="utf-8-sig",
         newline=""
