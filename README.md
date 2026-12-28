@@ -116,7 +116,7 @@ Configures the SQLite database connection, SQLAlchemy session management, and da
 ### 1. Clone the repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/akinosho-oluwatimilehin/dispute_analyser/
 cd dispute_document_analyzer
 ```
 
