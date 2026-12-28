@@ -1,106 +1,126 @@
-# AI-Powered Dispute Document Analyzer
+# Dispute Document Analyzer
 
-An AI-powered backend application that analyses customer complaints, extracts financial discrepancies, evaluates supporting documents, and generates structured dispute assessments using Google's Gemini API.
+An AI-powered dispute analysis API that uses Google's Gemini model to classify customer complaints, extract relevant financial information, and assess supporting PDF documents.
 
 ## Overview
 
-The Dispute Document Analyzer automates the initial assessment of customer billing disputes.
+The Dispute Document Analyzer helps organize customer disputes by turning unstructured complaints and supporting documents into structured information.
 
-It accepts customer complaints and optional PDF documents, uses an LLM to extract relevant information, validates the output with Pydantic, and stores the analysis in a relational database.
+A user submits a customer complaint and can optionally attach a PDF document. The application then uses Gemini to:
 
-The application is built with FastAPI and Python, with a focus on structured AI outputs, asynchronous processing, document extraction, and reliable data persistence.
+- Identify and classify the dispute.
+- Extract relevant financial information.
+- Summarize the customer's complaint.
+- Identify evidence mentioned in the complaint.
+- Examine uploaded documents for relevant evidence.
+- Assess whether the document supports or contradicts the complaint.
+- Identify information that may still be required to resolve the dispute.
+- Assign a risk level.
+
+The resulting analysis is validated using Pydantic and stored in a SQLite database.
 
 ## Features
 
-- **AI-Powered Complaint Analysis:** Identifies dispute types and summarises customer complaints.
-- **Financial Discrepancy Detection:** Extracts charged and expected amounts, calculates disputed amounts, and identifies overcharges or undercharges.
-- **PDF Document Processing:** Accepts PDF uploads and extracts readable text using PyMuPDF.
-- **Evidence Assessment:** Distinguishes between evidence mentioned by customers and evidence actually found in uploaded documents.
-- **Structured AI Outputs:** Uses Pydantic schemas to validate Gemini responses.
-- **Risk Assessment:** Classifies disputes into Low, Medium, or High risk levels.
-- **Database Persistence:** Stores dispute analyses in SQLite using SQLAlchemy.
-- **REST API:** Provides endpoints for submitting complaints and retrieving saved dispute records.
-- **Input Validation:** Enforces file type, file size, message length, and document processing restrictions.
+- **AI-powered dispute classification:** Categorizes complaints into predefined dispute types.
+- **Financial information extraction:** Identifies charged amounts, expected amounts, disputed amounts, and billing discrepancies where applicable.
+- **PDF document processing:** Extracts text from uploaded PDF documents using PyMuPDF.
+- **Document relevance assessment:** Determines whether an uploaded document is relevant to the complaint.
+- **Evidence assessment:** Identifies evidence found in the document and evaluates whether it supports, contradicts, or provides inconclusive information about the complaint.
+- **Structured AI responses:** Uses Pydantic schemas to validate Gemini's structured output.
+- **Database persistence:** Stores analyzed disputes using SQLAlchemy and SQLite.
+- **Dispute retrieval:** Retrieves previously analyzed disputes using their unique IDs.
+- **Evaluation scripts:** Tests classification performance against a labelled complaint dataset.
 
-## Tech Stack
+## Dispute Categories
+
+The application currently supports six categories:
+
+| Category | Description |
+|---|---|
+| `Billing_Discrepancy` | Incorrect charges, invoices, fees, or outstanding balances. |
+| `Payment_Transaction_Issue` | Failed, unconfirmed, or incorrectly recorded payments. |
+| `Service_Delivery_Failure` | Delayed, incomplete, or failed service delivery. |
+| `Refund_Reversal_Dispute` | Missing, delayed, partial, or incorrect refunds and reversals. |
+| `Contract_Agreement_Dispute` | Disagreements involving contractual terms or obligations. |
+| `Unclassified` | Complaints that do not clearly fit another category. |
+
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend development |
+| Python | Main programming language |
 | FastAPI | REST API framework |
-| Google Gemini API | AI-powered dispute analysis |
+| Google Gemini | Complaint analysis and document assessment |
 | Pydantic | Structured output validation |
-| SQLAlchemy | ORM and database operations |
-| SQLite | Relational database |
-| PyMuPDF | PDF text extraction |
+| SQLAlchemy | Database ORM |
+| SQLite | Data storage |
 | Alembic | Database migrations |
-| Python-dotenv | Environment variable management |
-
-## Architecture
-
-```text
-Customer Complaint
-       |
-       v
-   FastAPI API
-       |
-       v
-Input Validation
-       |
-       v
-Optional PDF Upload
-       |
-       v
-PyMuPDF Text Extraction
-       |
-       v
-Google Gemini API
-       |
-       v
-Pydantic Validation
-       |
-       v
-SQLAlchemy ORM
-       |
-       v
-    SQLite
-       |
-       v
-Structured JSON Response
-```
+| PyMuPDF | PDF text extraction |
+| ReportLab | Generation of synthetic PDF test documents |
 
 ## Project Structure
+
+The main application components are organized as follows:
 
 ```text
 dispute_document_analyzer/
 │
-├── main.py                 # FastAPI application and API endpoints
-├── dispute_analyser.py     # Gemini API integration and analysis logic
-├── document_processor.py   # PDF validation and text extraction
-├── schemas.py              # Pydantic models and output schemas
-├── models.py               # SQLAlchemy database models
-├── database.py             # Database connection and session management
+├── main.py
+├── dispute_analyser.py
+├── document_processor.py
+├── schemas.py
+├── models.py
+├── database.py
 │
-├── migrations/             # Alembic migration files
-├── alembic.ini              # Alembic configuration
+├── alembic/
+│   └── ...
 │
-├── requirements.txt        # Project dependencies
-├── .env.example            # Environment variable template
+├── tests/
+│   └── ...
+│
+├── .env
 ├── .gitignore
 └── README.md
 ```
 
+The evaluation scripts and test datasets are maintained separately from the main API components.
+
+### Main Components
+
+**`main.py`**
+
+Defines the FastAPI application and its endpoints. It handles incoming complaints, optional PDF uploads, AI analysis, database storage, and dispute retrieval.
+
+**`dispute_analyser.py`**
+
+Handles communication with Google's Gemini API. It constructs the analysis prompt, requests structured output, and validates the returned response against the Pydantic model.
+
+**`document_processor.py`**
+
+Extracts readable text from uploaded PDF documents using PyMuPDF. It also handles document validation and unsupported PDF conditions.
+
+**`schemas.py`**
+
+Defines the Pydantic models used to validate AI-generated analysis and incoming request data.
+
+**`models.py`**
+
+Defines the SQLAlchemy database model used to store dispute records.
+
+**`database.py`**
+
+Configures the SQLite database connection, SQLAlchemy session management, and database dependency used by FastAPI.
+
 ## Installation and Setup
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/akinosho-oluwatimilehin/dispute_analyser.git
-
-cd dispute_analyser
+git clone <repository-url>
+cd dispute_document_analyzer
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
@@ -112,13 +132,13 @@ Activate it on Windows:
 venv\Scripts\activate
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install fastapi uvicorn google-genai pydantic sqlalchemy alembic pymupdf python-multipart python-dotenv reportlab
 ```
 
-### 4. Configure Environment Variables
+### 4. Configure environment variables
 
 Create a `.env` file in the project root:
 
@@ -126,17 +146,23 @@ Create a `.env` file in the project root:
 GEMINI_API_KEY=your_gemini_api_key
 ```
 
-Obtain an API key from [Google AI Studio](https://aistudio.google.com/).
+Replace the placeholder with your Gemini API key.
 
-**Important:** Never commit your `.env` file or expose your API key publicly.
+The application uses `python-dotenv` and the Google Gen AI SDK to load the API configuration.
 
-### 5. Run Database Migrations
+**Important:** Never commit your `.env` file or expose your API key in source control.
+
+### 5. Apply database migrations
+
+Run:
 
 ```bash
 alembic upgrade head
 ```
 
-### 6. Start the Application
+This applies the existing database migrations and prepares the SQLite database.
+
+### 6. Start the application
 
 ```bash
 uvicorn main:app --reload
@@ -158,54 +184,32 @@ http://127.0.0.1:8000/docs
 
 ### 1. Submit a Dispute
 
-**POST** `/Document`
+**Endpoint:** `POST /Document`
 
 Accepts a customer complaint and an optional PDF document.
 
-Request fields:
+**Request format:** `multipart/form-data`
 
-| Field | Type | Required |
-|---|---|---|
-| customer_message | String | Yes |
-| file | PDF file | No |
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `customer_message` | String | Yes | Customer's complaint |
+| `file` | PDF | No | Supporting PDF document |
 
-Example complaint:
+Example request using cURL:
 
-```text
-My name is David. I was charged ₦15,000 for waste
-collection, but my agreed monthly fee is ₦10,000.
-I have my payment receipt and service agreement.
+```bash
+curl -X POST "http://127.0.0.1:8000/Document" \
+  -F "customer_message=I was charged ₦15,000 instead of the agreed ₦10,000." \
+  -F "file=@agreement.pdf"
 ```
 
-Example structured response:
-
-```json
-{
-  "id": 1,
-  "customer_name": "David",
-  "issue_type": "Billing Discrepancy",
-  "amount_charged": "15000",
-  "expected_amount": "10000",
-  "disputed_amount": "5000",
-  "discrepancy_type": "Overcharge",
-  "evidence_mentioned": [
-    "payment receipt",
-    "service agreement"
-  ],
-  "document_relevance": "Not assessed",
-  "evidence_found": [],
-  "evidence_assessment": "Not assessed",
-  "risk_level": "Low"
-}
-```
-
-*The example illustrates the response structure; actual AI-generated descriptions and risk assessments may vary.*
+The response contains the structured dispute analysis and the ID assigned to the saved record.
 
 ### 2. Retrieve a Dispute
 
-**GET** `/disputes/{dispute_id}`
+**Endpoint:** `GET /disputes/{dispute_id}`
 
-Retrieves a previously saved dispute analysis using its ID.
+Retrieves a previously stored dispute using its database ID.
 
 Example:
 
@@ -213,58 +217,98 @@ Example:
 GET /disputes/1
 ```
 
-## Validation and Processing Limits
+Returns the stored complaint, classification, financial information, document assessment, evidence, missing information, risk level, and creation timestamp.
 
-- Maximum customer message length: 20,000 characters.
-- Maximum PDF upload size: 10 MB.
-- Maximum PDF page count: 100 pages.
-- Supported document format: PDF.
-- Password-protected PDFs are not supported.
-- Scanned PDFs requiring OCR are not supported.
-- Empty or unreadable PDF documents are rejected.
+## Document Processing Limitations
 
-## AI Output Validation
+The current PDF processing implementation has the following restrictions:
 
-The Gemini API generates structured dispute assessments based on a defined Pydantic schema.
-
-The application validates the returned data before saving it to the database.
-
-This helps ensure that monetary values, risk classifications, evidence assessments, and other fields follow the expected structure.
-
-## Key Engineering Concepts Demonstrated
-
-- Asynchronous Python programming.
-- REST API development with FastAPI.
-- LLM API integration.
-- Structured generation and schema validation.
-- Document processing and text extraction.
-- Relational database design.
-- ORM-based database operations.
-- Database migrations with Alembic.
-- Environment variable and API credential management.
-- Input validation and exception handling.
-
-## Current Limitations
-
-- PDF text extraction does not include OCR for scanned documents.
 - Only PDF documents are supported.
-- Risk classifications depend on AI-generated assessments and should be reviewed before operational decisions.
-- The application is currently a backend MVP and does not include a frontend interface.
+- Maximum upload size: 10 MB.
+- Maximum document length: 100 pages.
+- Password-protected PDFs are not supported.
+- Documents must contain extractable text.
+- Scanned PDFs and image-only documents require OCR, which is not currently implemented.
+
+Documents are processed by extracting their text before sending the relevant content to Gemini for analysis.
+
+## Testing and Evaluation
+
+The project includes evaluation scripts designed to measure how accurately the AI classifies customer complaints.
+
+### Text-based evaluation
+
+A labelled dataset of 100 customer complaints was created, with 20 examples for each of the five main dispute categories.
+
+The evaluation process:
+
+1. Submits each complaint to the analysis function.
+2. Compares the predicted category with the expected category.
+3. Records the results.
+4. Saves evaluation results to a CSV file.
+
+The dataset was validated for missing fields, duplicate records, and invalid category labels.
+
+Initial evaluation results included 40 correct classifications across 40 tested complaints.
+
+### PDF document evaluation
+
+Ten synthetic PDF documents were generated to test document extraction, dispute classification, financial extraction, and evidence assessment.
+
+The documents covered scenarios involving billing discrepancies, payment transactions, service delivery, refunds, and contractual disputes.
+
+PDF text extraction was verified successfully across all ten documents.
+
+The initial classification evaluation produced 8 correct classifications out of 10. Following prompt refinements, the two previously misclassified cases were retested and matched their expected categories. A targeted retest also improved the financial-field handling for a payment transaction case.
+
+**Evaluation note:** The targeted retests were not a complete rerun of all ten documents after the prompt changes. These results should therefore not be interpreted as a formal post-refinement 100% accuracy measurement.
+
+The evaluation datasets are controlled test examples. They do not establish the system's performance on all real-world customer disputes.
+
+## Database
+
+The application uses SQLite to persist dispute records.
+
+Each record stores:
+
+- Customer information and complaint.
+- Dispute category and description.
+- Relevant financial values.
+- Evidence mentioned by the customer.
+- Uploaded document information.
+- Document relevance and evidence assessment.
+- Missing information.
+- Risk level.
+- Creation timestamp.
+
+Alembic is used to manage database schema changes.
+
+## Security and Limitations
+
+- API credentials are stored in environment variables rather than hardcoded into the application.
+- Customer complaints and extracted document contents are treated as untrusted input in the analysis prompt.
+- AI-generated analysis is validated against the expected Pydantic schema.
+- The system provides analytical support; its output should not be treated as a final legal or financial determination.
+- The current implementation does not include user authentication or role-based access control.
+- Complaint and document data are sent to Google's Gemini API for analysis. Avoid submitting sensitive personal or financial information unless the applicable data-handling requirements have been reviewed.
 
 ## Future Improvements
 
-- Implement OCR for scanned documents.
-- Add automated evaluation of AI output accuracy.
-- Introduce authentication and role-based access control.
-- Add automated testing.
-- Support additional document formats.
-- Deploy the application to a production environment.
+Potential areas for further development include:
 
-## Author
+- OCR support for scanned PDF documents.
+- A frontend dashboard for reviewing and managing disputes.
+- Authentication and access control.
+- More comprehensive evaluation using larger and more varied datasets.
+- Improved handling of temporary AI service failures.
+- Automated testing of API endpoints and database operations.
 
-**Oluwatimilehin Akinosho**
+## Project Status
 
-Computer Science Student | Applied AI Engineering
+The core API, AI analysis workflow, PDF extraction, database persistence, and initial evaluation framework have been implemented.
 
-- GitHub: [akinosho-oluwatimilehin](https://github.com/akinosho-oluwatimilehin)
-- LinkedIn: [Oluwatimilehin Akinosho](https://www.linkedin.com/in/akinosho-oluwatimilehin/)
+The project is currently at the testing, refinement, and documentation stage.
+
+---
+
+**Built with Python, FastAPI, Google Gemini, and SQLAlchemy.**
