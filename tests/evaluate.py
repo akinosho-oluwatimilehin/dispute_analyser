@@ -170,7 +170,7 @@ async def main():
 
     # 1. Load the test dataset.
     with open(
-        "test_cases.csv",
+        "tests/test_cases.csv",
         "r",
         encoding="utf-8-sig",
         newline=""

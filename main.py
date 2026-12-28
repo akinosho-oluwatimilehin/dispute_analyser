@@ -13,8 +13,6 @@ import json
 
 app = FastAPI(title="Dispute Document Analyzer")
 
-Base.metadata.create_all(bind=engine)
-
 MAX_FILE_SIZE = 10 * 1024 * 1024
 MAX_MESSAGE_LENGTH = 20_000
 

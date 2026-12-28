@@ -1,4 +1,4 @@
-import fitz
+import pymupdf
 from fastapi import UploadFile, HTTPException
 
 
@@ -16,7 +16,7 @@ async def extract_pdf_file(file: UploadFile):
                 detail="The uploaded PDF is empty."
             )
 
-        pdf = fitz.open(
+        pdf = pymupdf.open(
             stream=content,
             filetype="pdf"
         )

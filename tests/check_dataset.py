@@ -2,7 +2,7 @@
 import csv
 from collections import Counter
 
-with open("test_cases.csv", "r", encoding="utf-8-sig", newline="") as file:
+with open("tests/test_cases.csv", "r", encoding="utf-8-sig", newline="") as file:
     reader = csv.DictReader(file)
     cases = list(reader)
 
